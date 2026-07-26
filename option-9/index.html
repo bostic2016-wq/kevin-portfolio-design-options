@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<!--
+ABOUT COPY OPTIONS
+1. LIVE: I produce the conditions for ambitious ideas to become finished
+work—bringing clarity, calm, and craft to every frame.
+2. ALTERNATE: I’m a New York producer working across film, digital, and social.
+My job is to protect the idea, build the right team, and carry the work through.
+3. ALTERNATE: Six years across BBDO New York and Omnicom Production taught me
+that the best production is rarely the loudest thing in the room. You feel it
+in the work.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kevin Bostic II — Producer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&amp;family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&amp;display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #090806;
+      --raised: #11100d;
+      --paper: #eee9df;
+      --dim: #aaa399;
+      --rule: rgba(238,233,223,.16);
+      --page: min(100% - 3rem, 88rem);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--ink); }
+    body {
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      font-weight: 300;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: .045;
+      mix-blend-mode: screen;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+    }
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+      isolation: isolate;
+      border-block: .7rem solid var(--ink);
+    }
+    .hero-media { position: absolute; inset: 0; z-index: -2; }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      filter: saturate(.72) brightness(.56) contrast(1.08);
+      transform: scale(1.025);
+      animation: drift 24s ease-in-out infinite alternate;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg,rgba(9,8,6,.76),rgba(9,8,6,.3) 58%,rgba(9,8,6,.2)),
+        linear-gradient(180deg,rgba(9,8,6,.22),rgba(9,8,6,.08) 55%,rgba(9,8,6,.72));
+    }
+    .hero-top,.hero-main,.hero-foot {
+      width: var(--page);
+      margin-inline: auto;
+      opacity: 0;
+      transform: translateY(1rem);
+      animation: arrive .9s ease forwards;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 1.4rem;
+      animation-delay: .08s;
+    }
+    .role,.hero-top a {
+      font-size: .7rem;
+      font-weight: 400;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .hero-top a { color: var(--dim); }
+    .hero-main { align-self: center; animation-delay: .24s; }
+    h1 {
+      max-width: 10ch;
+      font-family: "Newsreader", serif;
+      font-size: clamp(4rem,11.2vw,10rem);
+      font-weight: 400;
+      line-height: .78;
+      letter-spacing: -.06em;
+      text-wrap: balance;
+    }
+    h1 span {
+      display: block;
+      margin-left: clamp(1.4rem,9vw,8rem);
+      white-space: nowrap;
+    }
+    .hero-support {
+      width: min(26rem,100%);
+      margin-top: clamp(2rem,4vw,3.5rem);
+      font-size: clamp(.95rem,1.6vw,1.1rem);
+      line-height: 1.55;
+    }
+    .hero-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      padding-bottom: 1.4rem;
+      animation-delay: .4s;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .hero-cta::before {
+      content: "";
+      width: 2.25rem;
+      height: 1px;
+      background: currentColor;
+    }
+    .hero-credit {
+      max-width: 17rem;
+      color: var(--dim);
+      font-size: .68rem;
+      line-height: 1.45;
+      text-align: right;
+      text-transform: uppercase;
+      letter-spacing: .11em;
+    }
+    @keyframes arrive { to { opacity: 1; transform: translateY(0); } }
+    @keyframes drift {
+      from { transform: scale(1.025) translate3d(0,0,0); }
+      to { transform: scale(1.085) translate3d(-1%,-.5%,0); }
+    }
+    .about,.work,footer { width: var(--page); margin-inline: auto; }
+    .about {
+      display: grid;
+      grid-template-columns: minmax(7rem,.45fr) minmax(0,1.55fr);
+      gap: clamp(2rem,7vw,8rem);
+      padding-block: clamp(6rem,12vw,11rem);
+      border-bottom: 1px solid var(--rule);
+    }
+    .label {
+      padding-top: .45rem;
+      color: var(--dim);
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .about-copy > p {
+      max-width: 25ch;
+      font-family: "Newsreader", serif;
+      font-size: clamp(2rem,4.5vw,4.15rem);
+      font-weight: 300;
+      line-height: 1.07;
+      letter-spacing: -.025em;
+    }
+    .about-meta {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 2rem;
+      max-width: 34rem;
+      margin-top: 3rem;
+      color: var(--dim);
+      font-size: .84rem;
+      line-height: 1.6;
+    }
+    .work { padding-block: clamp(6rem,10vw,9rem); }
+    .work-heading {
+      display: grid;
+      grid-template-columns: minmax(7rem,.45fr) minmax(0,1.55fr);
+      gap: clamp(2rem,7vw,8rem);
+      margin-bottom: clamp(5rem,9vw,8rem);
+    }
+    .work-heading h2 {
+      font-family: "Newsreader", serif;
+      font-size: clamp(2.4rem,5vw,4.7rem);
+      font-weight: 300;
+      line-height: .95;
+      letter-spacing: -.035em;
+    }
+    .group + .group { margin-top: clamp(6rem,12vw,12rem); }
+    .group > h3 {
+      margin-bottom: 1.2rem;
+      padding-bottom: .85rem;
+      border-bottom: 1px solid var(--rule);
+      color: var(--dim);
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .project { display: block; color: var(--paper); text-decoration: none; }
+    .project + .project { margin-top: clamp(3.5rem,8vw,7rem); }
+    .project-media { overflow: hidden; background: var(--raised); }
+    .project img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      filter: saturate(.82) contrast(1.02);
+    }
+    .project-info {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      gap: 2rem;
+      align-items: baseline;
+      padding-top: 1.2rem;
+    }
+    .project-title {
+      font-family: "Newsreader", serif;
+      font-size: clamp(1.65rem,3.2vw,3rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -.025em;
+    }
+    .project-client { margin-top: .35rem; color: var(--dim); font-size: .76rem; }
+    .project-year { color: var(--dim); font-size: .7rem; letter-spacing: .12em; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 2rem;
+      border-top: 1px solid var(--rule);
+      color: var(--dim);
+      font-size: .68rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    footer a { text-decoration: none; }
+    @media (max-width:700px) {
+      :root { --page: min(100% - 2rem,88rem); }
+      .hero { min-height: 46rem; }
+      .hero-main { align-self: end; padding-bottom: 3rem; }
+      h1 { font-size: clamp(3.75rem,22vw,7rem); line-height: .82; }
+      h1 span { margin-left: 0; white-space: normal; }
+      .hero-support { max-width: 18rem; }
+      .hero-credit { display: none; }
+      .about,.work-heading { grid-template-columns: 1fr; gap: 1.5rem; }
+      .about-meta,.project-info { grid-template-columns: 1fr; gap: 1rem; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior: auto; }
+      .hero-media img,.hero-top,.hero-main,.hero-foot {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <img src="../assets/bacardi-boi-1dai/known.jpg" alt="" />
+    </div>
+    <div class="hero-top">
+      <p class="role">Producer · New York</p>
+      <a href="https://www.linkedin.com/in/kevin-bostic-ii-868056135/">LinkedIn</a>
+    </div>
+    <div class="hero-main">
+      <h1>Kevin <span>Bostic II</span></h1>
+      <p class="hero-support">New York producer turning ambitious ideas into finished work.</p>
+    </div>
+    <div class="hero-foot">
+      <a class="hero-cta" href="#about">About &amp; selected work</a>
+      <p class="hero-credit">BBDO New York · Omnicom Production<br />2021–2026</p>
+    </div>
+  </header>
+  <main>
+    <section class="about" id="about">
+      <p class="label">About</p>
+      <div class="about-copy">
+        <p>I produce the conditions for ambitious ideas to become finished work—bringing clarity, calm, and craft to every frame.</p>
+        <div class="about-meta">
+          <p>New York–based, working across film, digital, social, and experiential.</p>
+          <p>Formerly BBDO New York and Omnicom Production.</p>
+        </div>
+      </div>
+    </section>
+    <section class="work" id="work">
+      <div class="work-heading">
+        <p class="label">Selected work</p>
+        <h2>Made with care.<br />Built to land.</h2>
+      </div>
+      <div class="group">
+        <h3>Film &amp; branded entertainment</h3>
+        <a class="project" href="#">
+          <div class="project-media"><img src="../assets/bombay-siriano/known.jpg" alt="Bombay Sapphire and Christian Siriano — Cocktail Couture" /></div>
+          <div class="project-info"><div><p class="project-title">Cocktail Couture</p><p class="project-client">Bombay Sapphire × Christian Siriano</p></div><p class="project-year">2023</p></div>
+        </a>
+        <a class="project" href="#">
+          <div class="project-media"><img src="../assets/okx-what-is-okx/known.jpg" alt="OKX — What is OKX?" /></div>
+          <div class="project-info"><div><p class="project-title">What is OKX?</p><p class="project-client">OKX</p></div><p class="project-year">2022</p></div>
+        </a>
+      </div>
+      <div class="group">
+        <h3>Public interest</h3>
+        <a class="project" href="#">
+          <div class="project-media"><img src="../assets/shp-just-joking/known.jpg" alt="Sandy Hook Promise — Just Joking" /></div>
+          <div class="project-info"><div><p class="project-title">Just Joking</p><p class="project-client">Sandy Hook Promise</p></div><p class="project-year">2023</p></div>
+        </a>
+      </div>
+      <div class="group">
+        <h3>Innovation &amp; experiential</h3>
+        <a class="project" href="#">
+          <div class="project-media"><img src="../assets/bacardi-boi-1dai/known.jpg" alt="Bacardí — BOI-1DA.I" /></div>
+          <div class="project-info"><div><p class="project-title">BOI-1DA.I</p><p class="project-client">Bacardí</p></div><p class="project-year">2023</p></div>
+        </a>
+        <a class="project" href="#">
+          <div class="project-media"><img src="../assets/meta-asgards-wrath-2/known.jpg" alt="Meta — Asgard's Wrath 2 Launch" /></div>
+          <div class="project-info"><div><p class="project-title">Asgard's Wrath 2 Launch</p><p class="project-client">Meta</p></div><p class="project-year">2023</p></div>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Kevin Bostic II · Producer</p>
+    <a href="https://www.linkedin.com/in/kevin-bostic-ii-868056135/">LinkedIn</a>
+  </footer>
+</body>
+</html>
