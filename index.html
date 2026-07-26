@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kevin Bostic II — Design Options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0908;
+      --fg: #ece8e1;
+      --muted: #8f8a82;
+      --line: rgba(236, 232, 225, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Manrope", sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      padding: 3rem 2rem 5rem;
+      max-width: 52rem;
+      margin: 0 auto;
+    }
+    h1 {
+      font-family: "Fraunces", serif;
+      font-weight: 600;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+    .sub { margin-top: 0.9rem; color: var(--muted); max-width: 34rem; }
+    .group {
+      margin-top: 3rem;
+    }
+    .group h2 {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--line);
+    }
+    a.opt {
+      display: grid;
+      grid-template-columns: 3.2rem 1fr auto;
+      gap: 1.25rem;
+      align-items: baseline;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+    }
+    a.opt .num {
+      font-family: "Fraunces", serif;
+      font-size: 1.6rem;
+      color: var(--muted);
+      transition: color 0.25s;
+    }
+    a.opt:hover .num { color: var(--fg); }
+    a.opt .name {
+      font-size: 1.15rem;
+      font-weight: 400;
+    }
+    a.opt .desc {
+      display: block;
+      margin-top: 0.2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    a.opt .go {
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+    }
+    a.opt:hover .go { color: var(--fg); }
+    .note {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+    }
+    @media (max-width: 560px) {
+      a.opt { grid-template-columns: 2.4rem 1fr; }
+      a.opt .go { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Design options</h1>
+  <p class="sub">Eight homepage directions for kevinbostic.com — all dark &amp; cinematic, intro-first, organized by campaign type. Pick one.</p>
+
+  <div class="group">
+    <h2>Hand-crafted</h2>
+    <a class="opt" href="option-1/"><span class="num">1</span><span><span class="name">Film still</span><span class="desc">Grain, slow ken-burns, Instrument Serif</span></span><span class="go">View</span></a>
+    <a class="opt" href="option-2/"><span class="num">2</span><span><span class="name">Minimal accent</span><span class="desc">Near-black, single acid-lime accent, Syne</span></span><span class="go">View</span></a>
+    <a class="opt" href="option-3/"><span class="num">3</span><span><span class="name">Video first</span><span class="desc">Full-bleed hero (poster in this preview)</span></span><span class="go">View</span></a>
+    <a class="opt" href="option-4/"><span class="num">4</span><span><span class="name">Editorial</span><span class="desc">Fraunces headlines, magazine rhythm</span></span><span class="go">View</span></a>
+  </div>
+
+  <div class="group">
+    <h2>OpenRouter loop</h2>
+    <a class="opt" href="option-5/"><span class="num">5</span><span><span class="name">Film still (AI)</span><span class="desc">Generated to the same fixed brief</span></span><span class="go">View</span></a>
+    <a class="opt" href="option-6/"><span class="num">6</span><span><span class="name">Minimal accent (AI)</span><span class="desc">Single accent, list rows by type</span></span><span class="go">View</span></a>
+    <a class="opt" href="option-7/"><span class="num">7</span><span><span class="name">Video first (AI)</span><span class="desc">Full-bleed hero (poster in this preview)</span></span><span class="go">View</span></a>
+    <a class="opt" href="option-8/"><span class="num">8</span><span><span class="name">Editorial (AI)</span><span class="desc">Serif display, sparse project rows</span></span><span class="go">View</span></a>
+  </div>
+
+  <p class="note">Preview note: campaign videos are excluded pending copyright review — video heroes show their poster frame instead. Thumbnails are low-res stills for layout review only.</p>
+</body>
+</html>

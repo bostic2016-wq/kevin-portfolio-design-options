@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Bostic II - Producer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-display: 'Cinzel Decorative', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --color-black: #000;
+            --color-near-black: #0a0a0a;
+            --color-white: #fff;
+            --color-gray: #ccc;
+            --color-accent: #e0b35e; /* A subtle gold/bronze for accent */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-white);
+            background-color: var(--color-near-black);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Header & Navigation */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 20px 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+            transition: background-color 0.3s ease;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-header.scrolled {
+            background-color: var(--color-near-black);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--color-white);
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--color-accent);
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            color: var(--color-gray);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            color: var(--color-white);
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 1px;
+            background-color: var(--color-accent);
+            transition: width 0.3s ease-out;
+        }
+
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .hero video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            filter: brightness(0.6); /* Darken the video */
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Dark scrim over video */
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInRise 1s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 10px;
+            line-height: 1.1;
+            letter-spacing: 2px;
+            color: var(--color-white);
+            text-shadow: 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            margin-bottom: 30px;
+            font-weight: 300;
+            color: var(--color-gray);
+            text-shadow: 0 0 10px rgba(0,0,0,0.7);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: var(--color-black);
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 3px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            background-color: #f0c36e;
+            transform: translateY(-3px);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 0;
+            background-color: var(--color-near-black);
+            text-align: center;
+        }
+
+        .about-section h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--color-accent);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInRise 0.8s ease-out forwards;
+            animation-delay: 0.2s;
+        }
+
+        .about-section p {
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            font-size: 1.1rem;
+            color: var(--color-gray);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInRise 0.8s ease-out forwards;
+            animation-delay: 0.4s;
+        }
+
+        .about-section .social-links a {
+            color: var(--color-gray);
+            font-size: 1.2rem;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInRise 0.8s ease-out forwards;
+            animation-delay: 0.6s;
+        }
+
+        .about-section .social-links a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Work Section */
+        .work-section {
+            padding: 80px 0;
+            background-color: var(--color-black);
+        }
+
+        .work-section h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--color-accent);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInRise 0.8s ease-out forwards;
+            animation-delay: 0.2s;
+        }
+
+        .project-categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .project-categories button {
+            background-color: transparent;
+            border: 1px solid var(--color-gray);
+            color: var(--color-gray);
+            padding: 10px 20px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: poOutfit;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .project-categories button:hover,
+        .project-categories button.active {
+            background-color: var(--color-accent);
+            color: var(--color-black);
+            border-color: var(--color-accent);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .project-item {
+            background-color: var(--color-near-black);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInRise 0.8s ease-out forwards;
+        }
+
+        .project-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+        }
+
+        .project-item img,
+        .project-item video {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-item-content {
+            padding: 20px;
+        }
+
+        .project-item h3 {
+            font-family: var(--font-body);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--color-white);
+            line-height: 1.3;
+        }
+
+        .project-item p {
+            font-size: 0.9rem;
+            color: var(--color-gray);
+            margin-bottom: 5px;
+        }
+
+        .project-item .campaign-types span {
+            display: inline-block;
+            background-color: rgba(224, 179, 94, 0.2);
+            color: var(--color-accent);
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 3px;
+            margin-right: 5px;
+            margin-top: 10px;
+            text-transform: capitalize;
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--color-near-black);
+            color: var(--color-gray);
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .main-footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .main-footer .social-links a {
+            color: var(--color-gray);
+            font-size: 1.2rem;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .main-footer .social-links a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Animations */
+        @keyframes fadeInRise {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .hero-content h1 {
+                font-size: clamp(2rem, 10vw, 4rem);
+            }
+
+            .hero-content p {
+                font-size: clamp(0.9rem, 3vw, 1.2rem);
+            }
+
+            .about-section h2,
+            .work-section h2 {
+                font-size: 2rem;
+            }
+
+            .project-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo">Kevin Bostic II</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="https://www.linkedin.com/in/kevin-bostic-ii-868056135/" target="_blank">LinkedIn</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <video autoplay loop muted playsinline poster="../assets/bacardi-boi-1dai/known.jpg">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-content">
+                <h1>Kevin Bostic II</h1>
+                <p>Crafting compelling narratives for global brands.</p>
+                <a href="#work" class="cta-button">View Work</a>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2>About</h2>
+                <p>New York–based producer. From 2021–2026 at BBDO New York and Omnicom Production — film, digital, and social for brands that need craft and clarity.</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/kevin-bostic-ii-868056135/" target="_blank" aria-label="LinkedIn Profile">LinkedIn</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="work-section">
+            <div class="container">
+                <h2>Selected Work</h2>
+
+                <div class="project-categories">
+                    <button data-category="all" class="active">All</button>
+                    <button data-category="film">Film</button>
+                    <button data-category="digital">Digital</button>
+                    <button data-category="social">Social</button>
+                    <button data-category="display">Display</button>
+                    <button data-category="ai">AI</button>
+                    <button data-category="music">Music</button>
+                    <button data-category="fashion">Fashion</button>
+                    <button data-category="psa">PSA</button>
+                    <button data-category="ooh">OOH</button>
+                    <button data-category="tv">TV</button>
+                    <button data-category="experiential">Experiential</button>
+                </div>
+
+                <div class="project-grid">
+                    <div class="project-item" data-categories="film fashion social">
+                        <video autoplay loop muted playsinline poster="../assets/bombay-siriano/known.jpg">
+                            <img src="../assets/bombay-siriano/known.jpg" alt="Bombay Sapphire - Christian Siriano Cocktail Couture">
+                        </video>
+                        <div class="project-item-content">
+                            <h3>Bombay Sapphire — Christian Siriano — Cocktail Couture</h3>
+                            <p>Client: Bombay Sapphire</p>
+                            <p>Year: 2023</p>
+                            <div class="campaign-types">
+                                <span>Film</span>
+                                <span>Fashion</span>
+                                <span>Social</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-item" data-categories="psa ooh display">
+                        <video autoplay loop muted playsinline poster="../assets/shp-just-joking/known.jpg">
+                            <img src="../assets/shp-just-joking/known.jpg" alt="Sandy Hook Promise - Just Joking">
+                        </video>
+                        <div class="project-item-content">
+                            <h3>Sandy Hook Promise — Just Joking</h3>
+                            <p>Client: Sandy Hook Promise</p>
+                            <p>Year: 2023</p>
+                            <div class="campaign-types">
+                                <span>PSA</span>
+                                <span>OOH</span>
+                                <span>Display</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-item" data-categories="ai music digital">
+                        <video autoplay loop muted playsinline poster="../assets/bacardi-boi-1dai/known.jpg">
+                            <img src="../assets/bacardi-boi-1dai/known.jpg" alt="Bacardí - BOI-1DA.I">
+                        </video>
+                        <div class="project-item-content">
+                            <h3>Bacardí — BOI-1DA.I</h3>
+                            <p>Client: Bacardí</p>
+                            <p>Year: 2023</p>
+                            <div class="campaign-types">
+                                <span>AI</span>
+                                <span>Music</span>
+                                <span>Digital</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-item" data-categories="tv social">
+                        <video autoplay loop muted playsinline poster="../assets/wells-be-a-2percenter/wells-fargo-be-a-2percenter-bookstore.jpg">
+                            <img src="../assets/wells-be-a-2percenter/wells-fargo-be-a-2percenter-bookstore.jpg" alt="Wells Fargo - Be a 2%er">
+                        </video>
+                        <div class="project-item-content">
+                            <h3>Wells Fargo — Be a 2%er</h3>
+                            <p>Client: Wells Fargo</p>
+                            <p>Year: 2024</p>
+                            <div class="campaign-types">
+                                <span>TV</span>
+                                <span>Social</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-item" data-categories="experiential film social">
+                        <video autoplay loop muted playsinline poster="../assets/meta-asgards-wrath-2/known.jpg">
+                            <img src="../assets/meta-asgards-wrath-2/known.jpg" alt="Meta - Asgard's Wrath 2 Launch">
+                        </video>
+                        <div class="project-item-content">
+                            <h3>Meta — Asgard's Wrath 2 Launch</h3>
+                            <p>Client: Meta</p>
+                            <p>Year: 2023</p>
+                            <div class="campaign-types">
+                                <span>Experiential</span>
+                                <span>Film</span>
+                                <span>Social</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-item" data-categories="film digital ooh">
+                        <video autoplay loop muted playsinline poster="../assets/okx-what-is-okx/known.jpg">
+                            <img src="../assets/okx-what-is-okx/known.jpg" alt="OKX - What is OKX?">
+                        </video>
+                        <div class="project-item-content">
+                            <h3>OKX — What is OKX?</h3>
+                            <p>Client: OKX</p>
+                            <p>Year: 2022</p>
+                            <div class="campaign-types">
+                                <span>Film</span>
+                                <span>Digital</span>
+                                <span>OOH</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 Kevin Bostic II. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/kevin-bostic-ii-868056135/" target="_blank" aria-label="LinkedIn Profile">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Project category filtering
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.project-categories button');
+            const projectItems = document.querySelectorAll('.project-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const category = this.dataset.category;
+
+                    projectItems.forEach(item => {
+                        const itemCategories = item.dataset.categories.split(' ');
+                        if (category === 'all' || itemCategories.includes(category)) {
+                            item.style.display = 'block';
+                            item.style.animation = 'fadeInRise 0.8s ease-out forwards';
+                        } else {
+                            item.style.display = 'none';
+                            item.style.animation = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Staggered fade-in for project items
+            projectItems.forEach((item, index) => {
+                item.style.animationDelay = `${0.1 * index}s`;
+            });
+        });
+    </script>
+</body>
+</html>

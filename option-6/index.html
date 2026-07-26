@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Bostic II - Producer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d4a017; /* Amber/Gold */
+            --background-dark: #0a0a0a;
+            --text-light: #f0f0f0;
+            --text-muted: #888;
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Syne', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-light);
+            background-color: var(--background-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--text-light);
+        }
+
+        a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            display: block;
+            margin-top: 2px;
+            right: 0;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        a:hover::after {
+            width: 100%;
+            left: 0;
+            background: var(--text-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+            background-color: var(--background-dark);
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            filter: brightness(0.4);
+            opacity: 0.7;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fade-up 1s ease-out forwards 0.5s;
+        }
+
+        @keyframes fade-up {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-name {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .hero-role {
+            font-family: var(--font-body);
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary-color);
+            color: var(--background-dark);
+        }
+        
+        /* About Section */
+        .about-section {
+            padding: 100px 0;
+            background-color: var(--background-dark);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fade-up 1s ease-out forwards 0.2s;
+        }
+
+        .about-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--text-light);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fade-up 1s ease-out forwards 0.4s;
+        }
+
+        .about-section p {
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: var(--text-muted);
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fade-up 1s ease-out forwards 0.6s;
+        }
+
+        .about-section .linkedin-link {
+            font-size: 1.1rem;
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fade-up 1s ease-out forwards 0.8s;
+        }
+
+        /* Projects Section */
+        .projects-section {
+            padding: 100px 0;
+            background-color: var(--background-dark);
+        }
+
+        .projects-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fade-up 1s ease-out forwards 0.2s;
+        }
+
+        .project-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .project-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 80px;
+            background-color: #121212;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fade-up 1s ease-out forwards;
+            transition: background-color 0.3s ease;
+        }
+
+        .project-item:hover {
+            background-color: #1a1a1a;
+        }
+
+        .project-media {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            overflow: hidden;
+        }
+
+        .project-media video,
+        .project-media img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 6s ease-out; /* Ken Burns effect */
+        }
+
+        .project-item:hover .project-media video,
+        .project-item:hover .project-media img {
+            transform: scale(1.05); /* Zoom in slightly */
+        }
+
+        .project-info {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-info h3 {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--text-light);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .project-meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .project-meta span {
+            margin-right: 15px;
+        }
+
+        .campaign-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .campaign-type-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: rgba(212, 160, 23, 0.2); /* Primary color with opacity */
+            color: var(--primary-color);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            border-radius: 3px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 50px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid #222;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .project-item {
+                flex-direction: row;
+            }
+
+            .project-item:nth-child(even) {
+                flex-direction: row-reverse;
+            }
+
+            .project-media,
+            .project-info {
+                flex: 1;
+                width: 50%;
+            }
+
+            .project-media {
+                padding-top: 0; /* Reset padding-top for larger screens */
+                height: 450px; /* Fixed height for consistency */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <video class="hero-video" autoplay loop muted playsinline poster="../assets/bombay-siriano/known.jpg">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-content">
+            <h1 class="hero-name">Kevin Bostic II</h1>
+            <p class="hero-role">Producer</p>
+            <a href="#about" class="cta-button">Explore Work</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2>About</h2>
+                <p>New York–based producer. From 2021–2026 at BBDO New York and Omnicom Production — film, digital, and social for brands that need craft and clarity.</p>
+                <a href="https://www.linkedin.com/in/kevin-bostic-ii-868056135/" target="_blank" rel="noopener noreferrer" class="linkedin-link">LinkedIn</a>
+            </div>
+        </section>
+
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <h2>Selected Projects</h2>
+                <ul class="project-list">
+                    <li class="project-item">
+                        <div class="project-media">
+                            <video autoplay loop muted playsinline poster="../assets/bombay-siriano/known.jpg">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="project-info">
+                            <p class="project-meta"><span>2023</span><span>Bombay Sapphire</span></p>
+                            <h3>Christian Siriano — Cocktail Couture / Saw This Made This</h3>
+                            <div class="campaign-types">
+                                <span class="campaign-type-tag">Film</span>
+                                <span class="campaign-type-tag">Fashion</span>
+                                <span class="campaign-type-tag">Social</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="project-item">
+                        <div class="project-media">
+                            <video autoplay loop muted playsinline poster="../assets/shp-just-joking/known.jpg">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="project-info">
+                            <p class="project-meta"><span>2023</span><span>Sandy Hook Promise</span></p>
+                            <h3>Just Joking</h3>
+                            <div class="campaign-types">
+                                <span class="campaign-type-tag">PSA</span>
+                                <span class="campaign-type-tag">OOH</span>
+                                <span class="campaign-type-tag">Display</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="project-item">
+                        <div class="project-media">
+                            <video autoplay loop muted playsinline poster="../assets/bacardi-boi-1dai/known.jpg">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="project-info">
+                            <p class="project-meta"><span>2023</span><span>Bacardí</span></p>
+                            <h3>BOI-1DA.I</h3>
+                            <div class="campaign-types">
+                                <span class="campaign-type-tag">AI</span>
+                                <span class="campaign-type-tag">Music</span>
+                                <span class="campaign-type-tag">Digital</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="project-item">
+                        <div class="project-media">
+                            <video autoplay loop muted playsinline poster="../assets/wells-be-a-2percenter/wells-fargo-be-a-2percenter-bookstore.jpg">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="project-info">
+                            <p class="project-meta"><span>2024</span><span>Wells Fargo</span></p>
+                            <h3>Be a 2%er</h3>
+                            <div class="campaign-types">
+                                <span class="campaign-type-tag">TV</span>
+                                <span class="campaign-type-tag">Social</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="project-item">
+                        <div class="project-media">
+                            <video autoplay loop muted playsinline poster="../assets/meta-asgards-wrath-2/known.jpg">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="project-info">
+                            <p class="project-meta"><span>2023</span><span>Meta</span></p>
+                            <h3>Asgard's Wrath 2 Launch</h3>
+                            <div class="campaign-types">
+                                <span class="campaign-type-tag">Experiential</span>
+                                <span class="campaign-type-tag">Film</span>
+                                <span class="campaign-type-tag">Social</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="project-item">
+                        <div class="project-media">
+                            <video autoplay loop muted playsinline poster="../assets/okx-what-is-okx/known.jpg">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="project-info">
+                            <p class="project-meta"><span>2022</span><span>OKX</span></p>
+                            <h3>What is OKX?</h3>
+                            <div class="campaign-types">
+                                <span class="campaign-type-tag">Film</span>
+                                <span class="campaign-type-tag">Digital</span>
+                                <span class="campaign-type-tag">OOH</span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Kevin Bostic II. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

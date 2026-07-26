@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kevin Bostic II — Film Still</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0908;
+      --fg: #ebe6df;
+      --muted: #9a9288;
+      --line: rgba(235, 230, 223, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Outfit", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+      font-weight: 300;
+    }
+    .grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      opacity: 0.07;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.45) contrast(1.05) saturate(0.85);
+      transform: scale(1.06);
+      animation: drift 28s ease-in-out infinite alternate;
+    }
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,9,8,0.35) 0%, rgba(10,9,8,0.55) 45%, rgba(10,9,8,0.92) 100%);
+    }
+    @keyframes drift {
+      from { transform: scale(1.06) translate(0, 0); }
+      to { transform: scale(1.12) translate(-1.5%, -1%); }
+    }
+    .top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 1.5rem 2rem;
+      opacity: 0;
+      animation: fadeUp 1.1s ease 0.2s forwards;
+    }
+    .top a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .top a:hover { color: var(--fg); }
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      align-self: end;
+      padding: 0 2rem 4.5rem;
+      max-width: 44rem;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 0.45s forwards;
+    }
+    h1 {
+      font-family: "Instrument Serif", serif;
+      font-weight: 400;
+      font-size: clamp(3.4rem, 9vw, 6.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+    .hero-copy p {
+      margin-top: 1.25rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 28rem;
+    }
+    .cta {
+      display: inline-block;
+      margin-top: 2rem;
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--fg);
+      padding-bottom: 0.2rem;
+      transition: opacity 0.25s;
+    }
+    .cta:hover { opacity: 0.65; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .about {
+      padding: 5rem 2rem 4rem;
+      max-width: 40rem;
+      border-top: 1px solid var(--line);
+      margin: 0 2rem;
+    }
+    .about h2 {
+      font-family: "Instrument Serif", serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      font-style: italic;
+      margin-bottom: 1rem;
+      color: var(--muted);
+    }
+    .about p { font-size: 1.15rem; color: var(--fg); }
+    .work { padding: 2rem 2rem 6rem; }
+    .type-block { margin-bottom: 3.5rem; }
+    .type-block h3 {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 2rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .project img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      filter: brightness(0.85);
+      transition: filter 0.4s ease, transform 0.6s ease;
+    }
+    .project:hover img {
+      filter: brightness(1);
+      transform: scale(1.015);
+    }
+    .project .meta .client {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .project .meta .title {
+      font-family: "Instrument Serif", serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin-top: 0.35rem;
+      line-height: 1.15;
+    }
+    .project .meta .year {
+      margin-top: 0.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .top, .hero-copy, .work { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .about { margin: 0 1.25rem; padding-left: 0; padding-right: 0; }
+      .project { grid-template-columns: 1fr; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="hero-visual" aria-hidden="true">
+      <img src="../assets/bombay-siriano/known.jpg" alt="" />
+    </div>
+    <div class="top">
+      <span style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)">Producer</span>
+      <a href="https://www.linkedin.com/in/kevin-bostic-ii-868056135/">LinkedIn</a>
+    </div>
+    <div class="hero-copy">
+      <h1>Kevin Bostic&nbsp;II</h1>
+      <p>Film-still craft for brands that need presence — from BBDO New York to Omnicom Production.</p>
+      <a class="cta" href="#about">About &amp; selected work</a>
+    </div>
+  </header>
+
+  <section class="about" id="about">
+    <h2>About</h2>
+    <p>New York–based producer. From 2021–2026 at BBDO New York and Omnicom Production — film, digital, and social for brands that need craft and clarity.</p>
+  </section>
+
+  <main class="work" id="work">
+    <div class="type-block">
+      <h3>Film</h3>
+      <a class="project" href="#">
+        <img src="../assets/bombay-siriano/known.jpg" alt="" />
+        <div class="meta">
+          <div class="client">Bombay Sapphire</div>
+          <div class="title">Cocktail Couture</div>
+          <div class="year">2023 · BBDO New York</div>
+        </div>
+      </a>
+      <a class="project" href="#">
+        <img src="../assets/okx-what-is-okx/known.jpg" alt="" />
+        <div class="meta">
+          <div class="client">OKX</div>
+          <div class="title">What is OKX?</div>
+          <div class="year">2022 · BBDO New York</div>
+        </div>
+      </a>
+    </div>
+    <div class="type-block">
+      <h3>Social &amp; PSA</h3>
+      <a class="project" href="#">
+        <img src="../assets/shp-just-joking/known.jpg" alt="" />
+        <div class="meta">
+          <div class="client">Sandy Hook Promise</div>
+          <div class="title">Just Joking</div>
+          <div class="year">2023 · BBDO New York</div>
+        </div>
+      </a>
+    </div>
+    <div class="type-block">
+      <h3>AI &amp; Music</h3>
+      <a class="project" href="#">
+        <img src="../assets/bacardi-boi-1dai/known.jpg" alt="" />
+        <div class="meta">
+          <div class="client">Bacardí</div>
+          <div class="title">BOI-1DA.I</div>
+          <div class="year">2023 · BBDO New York</div>
+        </div>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

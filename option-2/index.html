@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kevin Bostic II — Minimal Accent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050505;
+      --fg: #f2f2f0;
+      --muted: #7a7a74;
+      --accent: #c8f542; /* single acid-lime accent — not purple */
+      --line: rgba(242, 242, 240, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Manrope", sans-serif;
+      font-weight: 300;
+    }
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.75rem 2rem 3rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      opacity: 0;
+      animation: in 0.8s ease 0.15s forwards;
+    }
+    .nav span {
+      width: 0.55rem;
+      height: 0.55rem;
+      background: var(--accent);
+      display: block;
+    }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+    }
+    .nav a:hover { color: var(--fg); }
+    .hero-main {
+      max-width: 58rem;
+      opacity: 0;
+      animation: in 1s ease 0.35s forwards;
+    }
+    h1 {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.2rem, 11vw, 7.5rem);
+      line-height: 0.88;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-main p {
+      margin-top: 1.5rem;
+      max-width: 26rem;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .hero-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      opacity: 0;
+      animation: in 0.9s ease 0.55s forwards;
+    }
+    .hero-foot a {
+      color: var(--fg);
+      text-decoration: none;
+      font-family: "Syne", sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      position: relative;
+    }
+    .hero-foot a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+    .hero-foot a:hover::after { width: 100%; }
+    .year-mark {
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    @keyframes in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .about {
+      padding: 5rem 2rem;
+      max-width: 36rem;
+    }
+    .about .label {
+      color: var(--accent);
+      font-family: "Syne", sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .about p { font-size: 1.2rem; line-height: 1.55; }
+    .work { padding: 0 2rem 6rem; }
+    .type-row {
+      display: grid;
+      grid-template-columns: 8rem 1fr;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .type-row h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-top: 0.35rem;
+    }
+    .item {
+      display: grid;
+      grid-template-columns: 7rem 1fr auto;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 0.85rem 0;
+      text-decoration: none;
+      color: inherit;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.25s;
+    }
+    .item:hover { border-bottom-color: var(--line); }
+    .item img {
+      width: 7rem;
+      height: 4rem;
+      object-fit: cover;
+      filter: grayscale(1) brightness(0.9);
+      transition: filter 0.35s;
+    }
+    .item:hover img { filter: grayscale(0) brightness(1); }
+    .item .t { font-family: "Syne", sans-serif; font-weight: 700; font-size: 1.05rem; }
+    .item .c { color: var(--muted); font-size: 0.85rem; margin-top: 0.15rem; }
+    .item .y { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.06em; }
+    @media (max-width: 720px) {
+      .hero, .about, .work { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .type-row { grid-template-columns: 1fr; gap: 0.75rem; }
+      .item { grid-template-columns: 5.5rem 1fr; }
+      .item .y { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="nav">
+      <span aria-hidden="true"></span>
+      <a href="https://www.linkedin.com/in/kevin-bostic-ii-868056135/">LinkedIn</a>
+    </div>
+    <div class="hero-main">
+      <h1>Kevin<br />Bostic&nbsp;<em>II</em></h1>
+      <p>Producer · BBDO New York / Omnicom Production · 2021–2026</p>
+    </div>
+    <div class="hero-foot">
+      <a href="#about">Read about &amp; work</a>
+      <div class="year-mark">Selected work</div>
+    </div>
+  </header>
+
+  <section class="about" id="about">
+    <div class="label">About</div>
+    <p>New York–based producer. From 2021–2026 at BBDO New York and Omnicom Production — film, digital, and social for brands that need craft and clarity.</p>
+  </section>
+
+  <main class="work" id="work">
+    <div class="type-row">
+      <h3>Film</h3>
+      <div>
+        <a class="item" href="#">
+          <img src="../assets/bombay-siriano/known.jpg" alt="" />
+          <div>
+            <div class="t">Cocktail Couture</div>
+            <div class="c">Bombay Sapphire</div>
+          </div>
+          <div class="y">2023</div>
+        </a>
+        <a class="item" href="#">
+          <img src="../assets/wells-be-a-2percenter/wells-fargo-be-a-2percenter-bookstore.jpg" alt="" />
+          <div>
+            <div class="t">Be a 2%er</div>
+            <div class="c">Wells Fargo</div>
+          </div>
+          <div class="y">2024</div>
+        </a>
+      </div>
+    </div>
+    <div class="type-row">
+      <h3>PSA</h3>
+      <div>
+        <a class="item" href="#">
+          <img src="../assets/shp-just-joking/known.jpg" alt="" />
+          <div>
+            <div class="t">Just Joking</div>
+            <div class="c">Sandy Hook Promise</div>
+          </div>
+          <div class="y">2023</div>
+        </a>
+      </div>
+    </div>
+    <div class="type-row">
+      <h3>AI</h3>
+      <div>
+        <a class="item" href="#">
+          <img src="../assets/bacardi-boi-1dai/known.jpg" alt="" />
+          <div>
+            <div class="t">BOI-1DA.I</div>
+            <div class="c">Bacardí</div>
+          </div>
+          <div class="y">2023</div>
+        </a>
+      </div>
+    </div>
+    <div class="type-row">
+      <h3>Experiential</h3>
+      <div>
+        <a class="item" href="#">
+          <img src="../assets/meta-asgards-wrath-2/known.jpg" alt="" />
+          <div>
+            <div class="t">Asgard's Wrath 2</div>
+            <div class="c">Meta</div>
+          </div>
+          <div class="y">2023</div>
+        </a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Bostic II | Producer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,700&family=Source+Serif+4:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-serif-display: 'Fraunces', serif;
+            --font-serif-body: 'Source Serif 4', serif;
+            --color-black: #000000;
+            --color-near-black: #0A0A0A;
+            --color-white: #FFFFFF;
+            --color-gray: #B0B0B0;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-serif-body);
+            background-color: var(--color-near-black);
+            color: var(--color-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-unit);
+        }
+
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-black);
+        }
+
+        header video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            filter: brightness(0.6);
+            opacity: 0; /* Start hidden for fade-in */
+            animation: fadeIn 2s ease-out forwards;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+            max-width: 800px;
+            opacity: 0; /* Start hidden for fade-up */
+            animation: fadeUp 1.5s ease-out 0.5s forwards;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-serif-display);
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            color: var(--color-white);
+        }
+
+        .hero-content p {
+            font-size: clamp(1.2rem, 2.5vw, 2rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            color: var(--color-gray);
+        }
+
+        .hero-content .cta {
+            display: inline-block;
+            font-family: var(--font-serif-body);
+            font-size: 1.2rem;
+            color: var(--color-white);
+            text-decoration: none;
+            border: 1px solid var(--color-white);
+            padding: 0.8rem 2rem;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-white);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+            z-index: -1;
+        }
+
+        .hero-content .cta:hover::before {
+            transform: scaleX(1);
+        }
+
+        .hero-content .cta:hover {
+            color: var(--color-black);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            padding: 6rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .about-section {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+            animation: fadeUp 1.5s ease-out forwards;
+            animation-delay: 0.2s; /* Stagger with hero */
+        }
+
+        .about-section h2 {
+            font-family: var(--font-serif-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            margin-bottom: 2rem;
+            color: var(--color-white);
+        }
+
+        .about-section p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            line-height: 1.8;
+            color: var(--color-gray);
+            margin-bottom: 2rem;
+        }
+
+        .project-section {
+            padding-top: 4rem;
+            opacity: 0;
+            animation: fadeUp 1.5s ease-out forwards;
+            animation-delay: 0.4s; /* Stagger with about */
+        }
+
+        .project-section h2 {
+            font-family: var(--font-serif-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--color-white);
+        }
+
+        .campaign-type-header {
+            font-family: var(--font-serif-display);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            margin-top: 5rem;
+            margin-bottom: 2.5rem;
+            text-align: left;
+            color: var(--color-white);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .campaign-type-header::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-white);
+            transition: width 0.5s ease;
+        }
+
+        .campaign-type-header:hover::after {
+            width: 100%;
+        }
+
+        .project-list {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .project-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .project-item:hover {
+            transform: translateY(-5px);
+            opacity: 0.9;
+        }
+
+        .project-item:last-child {
+            border-bottom: none;
+        }
+
+        .project-thumb-wrapper {
+            width: 100%;
+            max-width: 400px; /* Constrain thumb width */
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background-color: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .project-thumb-wrapper img,
+        .project-thumb-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .project-item:hover .project-thumb-wrapper img,
+        .project-item:hover .project-thumb-wrapper video {
+            transform: scale(1.05); /* Ken Burns effect */
+        }
+
+        .project-info {
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .project-info h3 {
+            font-family: var(--font-serif-body);
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--color-white);
+        }
+
+        .project-info p {
+            font-size: 1rem;
+            color: var(--color-gray);
+            margin-bottom: 0.3rem;
+        }
+
+        .project-info .meta {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        footer {
+            padding: 4rem 0;
+            text-align: center;
+            color: var(--color-gray);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer a {
+            color: var(--color-white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--color-gray);
+        }
+
+        /* Responsive adjustments */
+        @media (min-width: 768px) {
+            .project-item {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .project-thumb-wrapper {
+                flex-shrink: 0;
+                width: 300px; /* Fixed width for larger screens */
+            }
+
+            .project-info {
+                padding-left: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <video autoplay loop muted playsinline poster="../assets/bombay-siriano/known.jpg">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-content">
+            <h1>Kevin Bostic II</h1>
+            <p>Producer</p>
+            <a href="#work" class="cta">View Work</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="about-section container">
+            <h2>About</h2>
+            <p>New York–based producer. From 2021–2026 at BBDO New York and Omnicom Production — film, digital, and social for brands that need craft and clarity.</p>
+            <p><a href="https://www.linkedin.com/in/kevin-bostic-ii-868056135/" target="_blank" rel="noopener noreferrer" class="cta">LinkedIn</a></p>
+        </section>
+
+        <section id="work" class="project-section container">
+            <h2>Selected Work</h2>
+
+            <h3 class="campaign-type-header">Film</h3>
+            <div class="project-list">
+                <div class="project-item">
+                    <div class="project-thumb-wrapper">
+                        <video autoplay loop muted playsinline poster="../assets/bombay-siriano/known.jpg">
+                            <img src="../assets/bombay-siriano/known.jpg" alt="Bombay Sapphire Christian Siriano">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <h3>Christian Siriano — Cocktail Couture / Saw This Made This</h3>
+                        <p>Bombay Sapphire</p>
+                        <p class="meta">2023 &bull; BBDO New York</p>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-thumb-wrapper">
+                        <video autoplay loop muted playsinline poster="../assets/meta-asgards-wrath-2/known.jpg">
+                            <img src="../assets/meta-asgards-wrath-2/known.jpg" alt="Meta Asgard's Wrath 2 Launch">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <h3>Asgard's Wrath 2 Launch</h3>
+                        <p>Meta</p>
+                        <p class="meta">2023 &bull; BBDO New York</p>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-thumb-wrapper">
+                        <video autoplay loop muted playsinline poster="../assets/okx-what-is-okx/known.jpg">
+                            <img src="../assets/okx-what-is-okx/known.jpg" alt="OKX What is OKX?">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <h3>What is OKX?</h3>
+                        <p>OKX</p>
+                        <p class="meta">2022 &bull; BBDO New York</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="campaign-type-header">Digital</h3>
+            <div class="project-list">
+                <div class="project-item">
+                    <div class="project-thumb-wrapper">
+                        <video autoplay loop muted playsinline poster="../assets/bacardi-boi-1dai/known.jpg">
+                            <img src="../assets/bacardi-boi-1dai/known.jpg" alt="Bacardí BOI-1DA.I">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <h3>BOI-1DA.I</h3>
+                        <p>Bacardí</p>
+                        <p class="meta">2023 &bull; BBDO New York</p>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-thumb-wrapper">
+                        <video autoplay loop muted playsinline poster="../assets/okx-what-is-okx/known.jpg">
+                            <img src="../assets/okx-what-is-okx/known.jpg" alt="OKX What is OKX?">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <h3>What is OKX?</h3>
+                        <p>OKX</p>
+                        <p class="meta">2022 &bull; BBDO New York</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="campaign-type-header">Social</h3>
+            <div class="project-list">
+                <div class="project-item">
+                    <div class="project-thumb-wrapper">
+                        <video autoplay loop muted playsinline poster="../assets/bombay-siriano/known.jpg">
+                            <img src="../assets/bombay-siriano/known.jpg" alt="Bombay Sapphire Christian Siriano">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <h3>Christian Siriano — Cocktail Couture / Saw This Made This</h3>
+                        <p>Bombay Sapphire</p>
+                        <p class="meta">2023 &bull; BBDO New York</p>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-thumb-wrapper">
+                        <video autoplay loop muted playsinline poster="../assets/wells-be-a-2percenter/wells-fargo-be-a-2percenter-bookstore.jpg">
+                            <img src="../assets/wells-be-a-2percenter/wells-fargo-be-a-2percenter-bookstore.jpg" alt="Wells Fargo Be a 2%er">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <h3>Be a 2%er</h3>
+                        <p>Wells Fargo</p>
+                        <p class="meta">2024 &bull; BBDO New York</p>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-thumb-wrapper">
+                        <video autoplay loop muted playsinline poster="../assets/meta-asgards-wrath-2/known.jpg">
+                            <img src="../assets/meta-asgards-wrath-2/known.jpg" alt="Meta Asgard's Wrath 2 Launch">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <h3>Asgard's Wrath 2 Launch</h3>
+                        <p>Meta</p>
+                        <p class="meta">2023 &bull; BBDO New York</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="campaign-type-header">Display</h3>
+            <div class="project-list">
+                <div class="project-item">
+                    <div class="project-thumb-wrapper">
+                        <video autoplay loop muted playsinline poster="../assets/shp-just-joking/known.jpg">
+                            <img src="../assets/shp-just-joking/known.jpg" alt="Sandy Hook Promise Just Joking">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <h3>Just Joking</h3>
+                        <p>Sandy Hook Promise</p>
+                        <p class="meta">2023 &bull; BBDO New York</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="campaign-type-header">AI</h3>
+            <div class="project-list">
+                <div class="project-item">
+                    <div class="project-thumb-wrapper">
+                        <video autoplay loop muted playsinline poster="../assets/bacardi-boi-1dai/known.jpg">
+                            <img src="../assets/bacardi-boi-1dai/known.jpg" alt="Bacardí BOI-1DA.I">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <h3>BOI-1DA.I</h3>
+                        <p>Bacardí</p>
+                        <p class="meta">2023 &bull; BBDO New York</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="campaign-type-header">Experiential</h3>
+            <div class="project-list">
+                <div class="project-item">
+                    <div class="project-thumb-wrapper">
+                        <video autoplay loop muted playsinline poster="../assets/meta-asgards-wrath-2/known.jpg">
+                            <img src="../assets/meta-asgards-wrath-2/known.jpg" alt="Meta Asgard's Wrath 2 Launch">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <h3>Asgard's Wrath 2 Launch</h3>
+                        <p>Meta</p>
+                        <p class="meta">2023 &bull; BBDO New York</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="campaign-type-header">OOH</h3>
+            <div class="project-list">
+                <div class="project-item">
+                    <div class="project-thumb-wrapper">
+                        <video autoplay loop muted playsinline poster="../assets/shp-just-joking/known.jpg">
+                            <img src="../assets/shp-just-joking/known.jpg" alt="Sandy Hook Promise Just Joking">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <h3>Just Joking</h3>
+                        <p>Sandy Hook Promise</p>
+                        <p class="meta">2023 &bull; BBDO New York</p>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-thumb-wrapper">
+                        <video autoplay loop muted playsinline poster="../assets/okx-what-is-okx/known.jpg">
+                            <img src="../assets/okx-what-is-okx/known.jpg" alt="OKX What is OKX?">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <h3>What is OKX?</h3>
+                        <p>OKX</p>
+                        <p class="meta">2022 &bull; BBDO New York</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Kevin Bostic II. All rights reserved.</p>
+            <p>Connect on <a href="https://www.linkedin.com/in/kevin-bostic-ii-868056135/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+        </div>
+    </footer>
+</body>
+</html>
